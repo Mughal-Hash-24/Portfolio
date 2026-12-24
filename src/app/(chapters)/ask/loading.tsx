@@ -1,5 +1,5 @@
-import { LegoLoader } from "@/components/ask/lego-loader";
+import { AskLoading } from "@/components/ask/ask-loading";
 
-export default function AskLoading() {
-  return <LegoLoader variant="page" label="Assembling Ask My AI" />;
+export default function AskLoadingRoute() {
+  return <AskLoading />;
 }
