@@ -12,7 +12,8 @@ import { checkAskRateLimit } from "@/lib/ask/rate-limit";
 export const maxDuration = 30;
 
 const MAX_BODY_BYTES = 20_000;
-const BUSY_MESSAGE = "Brick is busy right now. Please try again in a minute, or use the FAQ below.";
+const BUSY_MESSAGE =
+  "The AI guide is busy right now. Please try again in a minute, or read the manual below.";
 
 const LOOKUP_SECTIONS = [
   "projects",
@@ -79,8 +80,8 @@ export async function POST(request: Request) {
     const isBurst = rateLimit.reason === "minute" || rateLimit.reason === "global-minute";
     return errorResponse(
       isBurst
-        ? "Brick is handling a lot right now. Give it a moment and try again."
-        : "Brick has reached its limit for today. Use the FAQ below or email Ibtasaam.",
+        ? "The AI guide is handling a lot right now. Give it a moment and try again."
+        : "The AI guide has reached its limit for today. Use the manual below or email Ibtasaam.",
       429,
       rateLimit.headers,
     );
@@ -96,7 +97,7 @@ export async function POST(request: Request) {
   const modelId = process.env.AI_MODEL?.trim();
   if (!apiKey || !modelId) {
     return errorResponse(
-      "Brick is still being built. Use the FAQ below or email Ibtasaam.",
+      "The AI guide is still being built. Use the manual below or email Ibtasaam.",
       503,
       rateLimit.headers,
     );
@@ -184,7 +185,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("[ask] request error", error instanceof Error ? error.message : error);
     return errorResponse(
-      "Brick is unavailable right now. Use the FAQ below or email Ibtasaam.",
+      "The AI guide is unavailable right now. Use the manual below or email Ibtasaam.",
       502,
       rateLimit.headers,
     );
